@@ -3,12 +3,47 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Golvstudion — Äkta fiskbensparkett & massiva trägolv | Solna</title>
+<title>Stockholms Trägolv — Äkta fiskbensparkett & massiva trägolv | Solna</title>
 <meta name="description" content="Fiskbensspecialisten sedan över 30 år. Massiv fiskbensparkett, chevron och slottsplank i ek, ask och valnöt. Besök vårt showroom i Solna eller boka hembesök." />
-<meta property="og:title" content="Golvstudion — Fiskbensspecialisten" />
+<link rel="canonical" href="https://www.stockholm3golv.se/" />
+<meta property="og:title" content="Stockholms Trägolv — Fiskbensspecialisten" />
 <meta property="og:description" content="Äkta fiskbensparkett ger känslan av lyx i ditt hem. Showroom i Solna, hembesök i hela Stockholm." />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.stockholm3golv.se/" />
+<meta property="og:site_name" content="Stockholms Trägolv" />
+<meta property="og:locale" content="sv_SE" />
+<meta property="og:image" content="https://www.stockholm3golv.se/bilder/delning.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#2b2119" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Stockholms Trägolv",
+  "description": "Fiskbensspecialisten sedan 1990. Massiva trägolv i ek, ask och valnöt, showroom i Solna och hembesök i hela Stockholm.",
+  "url": "https://www.stockholm3golv.se/",
+  "image": "https://www.stockholm3golv.se/bilder/delning.jpg",
+  "logo": "https://www.stockholm3golv.se/apple-touch-icon.png",
+  "telephone": "+46790591130",
+  "email": "stockholmstragolv@mail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Råsundavägen 57",
+    "addressLocality": "Solna",
+    "addressCountry": "SE"
+  },
+  "areaServed": "Stockholm",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday"], "opens": "12:00", "closes": "17:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "14:30" }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +51,7 @@
 
 <style>
 /* ============================================================
-   GOLVSTUDION — Design system
+   STOCKHOLMS TRÄGOLV — Design system
    Warm luxury: mörk ek, sand, mässing
    ============================================================ */
 
@@ -175,9 +210,13 @@ h3.display{font-size:clamp(1.5rem,2.6vw,2.1rem)}
   transition:height .4s var(--ease);
 }
 .header.scrolled .nav{--nav-h:70px}
-.brand{display:flex;flex-direction:column;line-height:1;gap:.28em}
-.brand__name{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:.02em}
-.brand__tag{font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-weight:500}
+/* Över hero-bilden (innan man skrollat) behöver menyn ljus text i båda teman */
+.header:not(.scrolled){--fg:#f3ece0;--accent:var(--brass-hi)}
+.brand{display:flex;align-items:center;gap:.8rem;color:var(--fg)}
+.brand__mark{width:38px;height:38px;flex:none;color:var(--accent)}
+.brand__text{display:flex;flex-direction:column;line-height:1;gap:.34em}
+.brand__name{font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.brand__tag{font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-weight:500;white-space:nowrap}
 .nav__links{display:flex;align-items:center;gap:2.4rem;list-style:none;margin:0;padding:0}
 .nav__links a{
   font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
@@ -452,11 +491,62 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0);pointer-events:auto}
 .hours .btn{margin-top:1.6rem;width:100%;justify-content:center}
 
 /* ============================================================
+   OFFERTFÖRFRÅGAN
+   ============================================================ */
+.offer{background:var(--bg-alt);border-bottom:1px solid var(--hairline)}
+.offer__grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,96px);align-items:start}
+.offer__intro h2{margin:.4em 0 .6em}
+.offer__points{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.9rem}
+.offer__points li{position:relative;padding-left:1.8rem;color:var(--fg)}
+.offer__points li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--accent)}
+.offer__call{margin-top:2rem;color:var(--fg-muted)}
+.offer__call a{color:var(--fg);border-bottom:1px solid var(--accent);padding-bottom:1px}
+.offer__call a:hover{color:var(--accent)}
+.offer__form{background:var(--bg);border:1px solid var(--hairline);border-radius:var(--radius);padding:clamp(24px,3.2vw,44px);box-shadow:var(--shadow-sm);display:grid;gap:1.2rem}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.field{display:grid;gap:.45rem;min-width:0}
+.field label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-muted);font-weight:500}
+.field label span{color:var(--accent)}
+.field input,.field select,.field textarea{
+  width:100%;font:inherit;font-size:1rem;color:var(--fg);
+  background:var(--bg-alt);border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:.8em .9em;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)
+}
+.field textarea{resize:vertical;min-height:7.5em}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--fg-muted) 50%),linear-gradient(135deg,var(--fg-muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2.6em}
+.field input::placeholder,.field textarea::placeholder{color:var(--fg-muted);opacity:.65}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.field input[aria-invalid="true"]{border-color:#b4532a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.offer__submit{justify-self:start;margin-top:.4rem}
+.offer__submit[disabled]{opacity:.6;pointer-events:none}
+.offer__status{font-size:.98rem;margin:0}
+.offer__status:empty{display:none}
+.offer__status.is-ok{color:#3f7a4a}
+.offer__status.is-error{color:#b4532a}
+.offer__privacy{font-size:.82rem;color:var(--fg-muted);margin:0}
+.offer__form.is-sent .field,.offer__form.is-sent .field-row,.offer__form.is-sent .offer__submit,.offer__form.is-sent .offer__privacy{display:none}
+.offer__form.is-sent .offer__status{font-family:var(--serif);font-size:1.6rem;line-height:1.3}
+@media (prefers-color-scheme: dark){
+  .offer__status.is-ok{color:#8fc59a}
+  .offer__status.is-error{color:#e39a78}
+}
+@media (max-width:1024px){
+  .offer__grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .field-row{grid-template-columns:1fr}
+  .offer__submit{justify-self:stretch;justify-content:center}
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 .footer{background:var(--espresso);color:#cdbfa8;padding-block:clamp(56px,7vw,88px) 2rem}
 .footer__top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(32px,5vw,64px);padding-bottom:clamp(40px,5vw,56px);border-bottom:1px solid var(--line-dark)}
-.footer__brand .brand__name{color:#f3ece0;font-size:1.6rem}
+.footer__brand .brand{--fg:#f3ece0;--accent:var(--brass-lt)}
+.footer__brand .brand__name{font-size:1.7rem}
+.footer__brand .brand__mark{width:44px;height:44px}
 .footer__brand p{margin-top:1.2rem;max-width:38ch;font-size:.95rem;color:#a8998200;color:#b6a892}
 .footer h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-lt);font-weight:500;margin-bottom:1.3rem}
 .footer__col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9em}
@@ -464,10 +554,6 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0);pointer-events:auto}
 .footer__col a:hover{color:var(--brass-hi)}
 .footer__bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:2rem;font-size:.82rem;color:#8f8371}
 .footer__bottom a:hover{color:var(--brass-hi)}
-.footer__social{display:flex;gap:1rem}
-.footer__social a{width:38px;height:38px;border:1px solid var(--line-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .3s var(--ease),background .3s var(--ease)}
-.footer__social a:hover{border-color:var(--brass-lt);background:rgba(198,161,91,.08)}
-.footer__social svg{width:17px;height:17px;stroke:#cdbfa8;fill:none}
 
 /* ============================================================
    Reveal-animation
@@ -536,14 +622,16 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0);pointer-events:auto}
 }
 @media (max-width:480px){
   .hero__actions .btn,.cta-band__actions .btn{width:100%;justify-content:center}
+  .hero__eyebrow{letter-spacing:.16em;gap:.7em}
+  .hero__eyebrow::before{width:22px}
 }
-/* Kundens logotyp och fotografier */
+/* Kundens fotografier */
 .brand{flex:none}
 .mobile-menu{z-index:99}
 body.menu-open{overflow:hidden}
+/* Öppen mobilmeny ligger på mörk bakgrund: ljus logga och kryss */
+body.menu-open .header{--fg:#f3ece0;--accent:var(--brass-hi);background:transparent;box-shadow:none;border-bottom-color:transparent;backdrop-filter:none}
 section[id]{scroll-margin-top:84px}
-.brand__logo{width:220px;height:60px;object-fit:cover;border-radius:var(--radius)}
-.brand__logo--footer{width:260px;height:90px;margin-bottom:1.2rem}
 .hero__media img{object-position:center 62%}
 .gallery{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:230px}
 .gallery__item{grid-column:span 4}
@@ -560,8 +648,10 @@ section[id]{scroll-margin-top:84px}
   .gallery__item--main{grid-row:span 2}
 }
 @media (max-width:760px){
-  .brand__logo{width:190px;height:54px}
-  .brand__logo--footer{width:240px;height:80px}
+  .brand{gap:.6rem}
+  .brand__mark{width:32px;height:32px}
+  .brand__name{font-size:1.2rem}
+  .brand__tag{font-size:.52rem;letter-spacing:.28em}
   .hero{padding-top:120px}
   .gallery{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto}
   .gallery__item{grid-column:1;grid-row:auto;aspect-ratio:4/5}
@@ -571,11 +661,35 @@ section[id]{scroll-margin-top:84px}
 </head>
 <body>
 
+<!-- Logotypens märke (fiskbensmönster), återanvänds i header och footer -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="logoClip"><rect x="1" y="1" width="38" height="38" rx="2"/></clipPath>
+    <symbol id="logoMark" viewBox="0 0 40 40">
+      <rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <g clip-path="url(#logoClip)" fill="currentColor">
+        <g transform="translate(20 20) scale(.78) translate(-20 -20)">
+          <path d="M0 0 19.4 -19.4v7L0 7z M20.6 -19.4 40 0v7L20.6 -12.4z"/>
+          <path d="M0 10 19.4 -9.4v7L0 17z M20.6 -9.4 40 10v7L20.6 -2.4z" opacity=".7"/>
+          <path d="M0 20 19.4 .6v7L0 27z M20.6 .6 40 20v7L20.6 7.6z"/>
+          <path d="M0 30 19.4 10.6v7L0 37z M20.6 10.6 40 30v7L20.6 17.6z" opacity=".7"/>
+          <path d="M0 40 19.4 20.6v7L0 47z M20.6 20.6 40 40v7L20.6 27.6z"/>
+          <path d="M0 50 19.4 30.6v7L0 57z M20.6 30.6 40 50v7L20.6 37.6z" opacity=".7"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <!-- ==================== HEADER ==================== -->
 <header class="header" id="header">
   <nav class="nav" aria-label="Huvudmeny">
-    <a href="#top" class="brand" aria-label="Golvstudion – startsida">
-      <img class="brand__logo" src="bilder/Logga.jpg" alt="Golvstudion – Vackra trägolv" width="922" height="497" />
+    <a href="#top" class="brand" aria-label="Stockholms Trägolv – startsida">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logoMark"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">Stockholms Trägolv</span>
+        <span class="brand__tag">Fiskbensspecialisten</span>
+      </span>
     </a>
     <ul class="nav__links">
       <li><a href="#kollektion">Kollektion</a></li>
@@ -628,7 +742,7 @@ section[id]{scroll-margin-top:84px}
       </div>
     </div>
   </div>
-  <a href="#trust" class="hero__scroll" aria-hidden="true"><span class="bar"></span>Skrolla</a>
+  <a href="#trust" class="hero__scroll" aria-hidden="true" tabindex="-1"><span class="bar"></span>Skrolla</a>
 </section>
 
 <!-- ==================== TRUST BAR ==================== -->
@@ -655,10 +769,10 @@ section[id]{scroll-margin-top:84px}
     <div class="intro__body reveal" data-d="1">
       <span class="eyebrow">Välkommen in</span>
       <h2 class="display">Ett golv lagt för att leva med — inte bytas ut</h2>
-      <p>Hos Golvstudion har vi ägnat mer än tre decennier åt en enda sak: att lägga fiskbensparkett och chevrongolv som får ett rum att andas. Vi tror på massivt trä, äkta material och ett hantverk som märks i varje skarv.</p>
+      <p>Hos Stockholms Trägolv har vi ägnat mer än tre decennier åt en enda sak: att lägga fiskbensparkett och chevrongolv som får ett rum att andas. Vi tror på massivt trä, äkta material och ett hantverk som märks i varje skarv.</p>
       <p>I vårt showroom på Råsundavägen i Solna kan du känna på plankorna, se hur ljuset faller över mönstret och få personlig rådgivning — utan brådska. Vill du hellre se golvet hemma hos dig? Vi kommer gärna på ett kostnadsfritt hembesök i hela Stockholm.</p>
       <div class="signature">
-        <span class="signature__mark">Golvstudion</span>
+        <span class="signature__mark">Stockholms Trägolv</span>
         <span class="signature__meta">Butik &amp; Showroom · Solna</span>
       </div>
     </div>
@@ -716,7 +830,7 @@ section[id]{scroll-margin-top:84px}
         <h2 class="display" style="margin-top:.4em">Utvalda golv just nu</h2>
         <p class="lead">Ett urval ur vårt sortiment — från massiv fiskbensparkett till chevron. Alla priser är per kvadratmeter. Fråga oss gärna om läggning.</p>
       </div>
-      <a href="#kontakt" class="btn btn--ghost reveal" data-d="1">Få prisförslag<span class="arrow">→</span></a>
+      <a href="#offert" class="btn btn--ghost reveal" data-d="1">Få prisförslag<span class="arrow">→</span></a>
     </div>
 
     <div class="products">
@@ -879,9 +993,77 @@ section[id]{scroll-margin-top:84px}
     <h2>Låt oss skapa ett golv du <em>aldrig vill byta ut</em></h2>
     <p>Boka ett kostnadsfritt hembesök eller kom förbi showroomet i Solna. Vi hjälper dig från idé till färdigt, tidlöst golv.</p>
     <div class="cta-band__actions">
-      <a href="#kontakt" class="btn btn--brass">Skicka offertförfrågan<span class="arrow">→</span></a>
+      <a href="#offert" class="btn btn--brass">Skicka offertförfrågan<span class="arrow">→</span></a>
       <a href="tel:+46790591130" class="btn btn--light">Ring 0790-59 11 30</a>
     </div>
+  </div>
+</section>
+
+<!-- ==================== OFFERTFÖRFRÅGAN ==================== -->
+<section class="section offer" id="offert">
+  <div class="wrap offer__grid">
+    <div class="offer__intro reveal">
+      <span class="eyebrow">Offertförfrågan</span>
+      <h2 class="display">Berätta om ditt golv</h2>
+      <p class="lead">Fyll i det du vet, så hör vi av oss med ett prisförslag, oftast inom en arbetsdag. Offerten är kostnadsfri och utan förpliktelser.</p>
+      <ul class="offer__points">
+        <li>Vi ringer upp och går igenom dina önskemål</li>
+        <li>Vid behov kommer vi på ett kostnadsfritt hembesök och mäter</li>
+        <li>Du får ett tydligt pris på golv och läggning</li>
+      </ul>
+      <p class="offer__call">Hellre prata direkt? Ring <a href="tel:+46790591130">0790-59 11 30</a></p>
+    </div>
+
+    <form class="offer__form reveal" data-d="1" id="offerForm" action="/api/offert" method="post" novalidate>
+      <div class="field">
+        <label for="f-namn">Namn <span aria-hidden="true">*</span></label>
+        <input id="f-namn" name="namn" type="text" autocomplete="name" required maxlength="100" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-telefon">Telefon <span aria-hidden="true">*</span></label>
+          <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" />
+        </div>
+        <div class="field">
+          <label for="f-epost">E-post</label>
+          <input id="f-epost" name="epost" type="email" autocomplete="email" maxlength="150" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-ort">Var ska golvet läggas?</label>
+          <input id="f-ort" name="ort" type="text" autocomplete="address-level2" placeholder="T.ex. Bromma" maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="f-yta">Ungefärlig yta (m²)</label>
+          <input id="f-yta" name="yta" type="text" inputmode="numeric" placeholder="T.ex. 40" maxlength="20" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-golvtyp">Vad är du intresserad av?</label>
+        <select id="f-golvtyp" name="golvtyp">
+          <option value="">Välj…</option>
+          <option>Fiskbensparkett</option>
+          <option>Chevron</option>
+          <option>Slottsplank / breda plank</option>
+          <option>Vet inte än – vill ha råd</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-meddelande">Berätta gärna mer</label>
+        <textarea id="f-meddelande" name="meddelande" rows="4" maxlength="3000" placeholder="Vilka rum, nuvarande golv, när du vill ha det klart…"></textarea>
+      </div>
+      <!-- Fälla för spamrobotar, syns inte för besökare -->
+      <div class="hp" aria-hidden="true">
+        <label for="f-foretag">Lämna tomt</label>
+        <input id="f-foretag" name="foretag" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="t" id="f-t" value="" />
+
+      <button type="submit" class="btn btn--brass offer__submit">Skicka förfrågan<span class="arrow">→</span></button>
+      <p class="offer__status" id="offerStatus" role="status" aria-live="polite"></p>
+      <p class="offer__privacy">* obligatoriskt. Vi använder dina uppgifter bara för att svara på din förfrågan.</p>
+    </form>
   </div>
 </section>
 
@@ -913,7 +1095,7 @@ section[id]{scroll-margin-top:84px}
           <svg class="info-row__icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
           <div>
             <h4>E-post</h4>
-            <p><a href="mailto:golvstudion@outlook.com">golvstudion@outlook.com</a></p>
+            <p><a href="mailto:stockholmstragolv@mail.com">stockholmstragolv@mail.com</a></p>
             <p class="muted">Vi svarar oftast inom en arbetsdag</p>
           </div>
         </div>
@@ -946,7 +1128,13 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <a href="#top" aria-label="Golvstudion – startsida"><img class="brand__logo brand__logo--footer" src="bilder/Logga.jpg" alt="Golvstudion – Vackra trägolv" width="922" height="497" loading="lazy" /></a>
+        <a href="#top" class="brand" aria-label="Stockholms Trägolv – till toppen">
+          <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logoMark"/></svg>
+          <span class="brand__text">
+            <span class="brand__name">Stockholms Trägolv</span>
+            <span class="brand__tag">Fiskbensspecialisten</span>
+          </span>
+        </a>
         <p>Fiskbensspecialisten sedan 1990. Massiva trägolv i ek, ask och valnöt — lagda med hantverk som håller i generationer. Showroom i Solna, hembesök i hela Stockholm.</p>
       </div>
       <div class="footer__col">
@@ -955,6 +1143,7 @@ section[id]{scroll-margin-top:84px}
           <li><a href="#kollektion">Kollektion</a></li>
           <li><a href="#galleri">Galleri</a></li>
           <li><a href="#process">Så går det till</a></li>
+          <li><a href="#offert">Offertförfrågan</a></li>
           <li><a href="#kontakt">Boka visning</a></li>
         </ul>
       </div>
@@ -962,17 +1151,13 @@ section[id]{scroll-margin-top:84px}
         <h4>Kontakt</h4>
         <ul>
           <li><a href="tel:+46790591130">0790-59 11 30</a></li>
-          <li><a href="mailto:golvstudion@outlook.com">golvstudion@outlook.com</a></li>
+          <li><a href="mailto:stockholmstragolv@mail.com">stockholmstragolv@mail.com</a></li>
           <li><a href="https://maps.google.com/?q=Råsundavägen+57+Solna" target="_blank" rel="noopener">Råsundavägen 57, Solna</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© <span id="year">2026</span> Golvstudion · Fiskbensspecialisten</span>
-      <div class="footer__social">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-      </div>
+      <span>© <span id="year">2026</span> Stockholms Trägolv · Fiskbensspecialisten</span>
     </div>
   </div>
 </footer>
@@ -1036,6 +1221,68 @@ section[id]{scroll-margin-top:84px}
   if(row){
     row.classList.add("today");
     row.insertAdjacentHTML("beforeend","");
+  }
+
+  /* --- Offertformulär --- */
+  var form = doc.getElementById("offerForm");
+  if(form){
+    var status = doc.getElementById("offerStatus");
+    var submit = form.querySelector(".offer__submit");
+    var tField = doc.getElementById("f-t");
+    if(tField) tField.value = String(Date.now());
+
+    var setStatus = function(msg, kind){
+      status.textContent = msg;
+      status.className = "offer__status" + (kind ? " is-" + kind : "");
+    };
+    var SENT = "Tack! Vi har fått din förfrågan och hör av oss så snart vi kan, oftast inom en arbetsdag.";
+
+    /* Besked efter skick utan JavaScript (servern skickar tillbaka hit) */
+    var params = new URLSearchParams(window.location.search);
+    if(params.get("skickat") === "1"){ form.classList.add("is-sent"); setStatus(SENT, "ok"); }
+    else if(params.get("fel") === "1"){ setStatus("Något gick fel. Kontrollera uppgifterna eller ring oss på 0790-59 11 30.", "error"); }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var namn = form.elements.namn, tel = form.elements.telefon, epost = form.elements.epost;
+      [namn, tel, epost].forEach(function(el){ el.removeAttribute("aria-invalid"); });
+
+      var fel = null, felFalt = null;
+      if(namn.value.trim().length < 2){ fel = "Fyll i ditt namn."; felFalt = namn; }
+      else if(!/^[0-9+()\-\s]{6,30}$/.test(tel.value.trim())){ fel = "Fyll i ett telefonnummer vi kan nå dig på."; felFalt = tel; }
+      else if(epost.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost.value.trim())){ fel = "E-postadressen ser inte rätt ut."; felFalt = epost; }
+      if(fel){
+        felFalt.setAttribute("aria-invalid","true");
+        felFalt.focus();
+        setStatus(fel, "error");
+        return;
+      }
+
+      var data = {};
+      new FormData(form).forEach(function(v, k){ data[k] = v; });
+      submit.disabled = true;
+      setStatus("Skickar…");
+
+      fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(function(r){ return r.json().catch(function(){ return { ok:false }; }); })
+      .then(function(res){
+        if(res && res.ok){
+          form.classList.add("is-sent");
+          setStatus(SENT, "ok");
+        } else {
+          setStatus((res && res.error) || "Det gick inte att skicka just nu. Ring oss gärna på 0790-59 11 30.", "error");
+          submit.disabled = false;
+        }
+      })
+      .catch(function(){
+        setStatus("Det gick inte att skicka just nu. Ring oss gärna på 0790-59 11 30.", "error");
+        submit.disabled = false;
+      });
+    });
   }
 
   /* --- Årtal i footer --- */
