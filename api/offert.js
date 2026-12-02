@@ -1,4 +1,5 @@
-// Tar emot offertförfrågningar från formuläret på hemsidan och mejlar dem via Resend.
+// Tar emot offertförfrågningar och kontaktmeddelanden från formulären på hemsidan och mejlar dem via Resend.
+// Formulären skiljs åt med fältet "typ" ("offert" eller "kontakt"); saknas det räknas det som offert.
 // Kräver miljövariabeln RESEND_API_KEY i Vercel. OFFERT_TO och OFFERT_FROM kan sättas för att ändra mottagare/avsändare.
 
 const TO = process.env.OFFERT_TO || "stockholmstragolv@mail.com";
@@ -9,6 +10,13 @@ const GOLVTYPER = [
   "Chevron",
   "Slottsplank / breda plank",
   "Vet inte än – vill ha råd",
+];
+
+const ARENDEN = [
+  "Boka visning i showroom",
+  "Boka hembesök",
+  "Fråga om golv eller läggning",
+  "Annat",
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +37,7 @@ function escapeHtml(s) {
     .replace(/'/g, "&#39;");
 }
 
-function validate(body) {
+function validateOffert(body) {
   const data = {
     namn: clean(body.namn, 100),
     telefon: clean(body.telefon, 30),
@@ -46,6 +54,23 @@ function validate(body) {
   return { data };
 }
 
+function validateKontakt(body) {
+  const data = {
+    namn: clean(body.namn, 100),
+    telefon: clean(body.telefon, 30),
+    epost: clean(body.epost, 150),
+    arende: clean(body.arende, 60),
+    meddelande: clean(body.meddelande, 3000, true),
+  };
+  if (data.namn.length < 2) return { error: "Fyll i ditt namn." };
+  if (!data.telefon && !data.epost) return { error: "Fyll i telefon eller e-post så att vi kan svara dig." };
+  if (data.telefon && !PHONE_RE.test(data.telefon)) return { error: "Telefonnumret ser inte rätt ut." };
+  if (data.epost && !EMAIL_RE.test(data.epost)) return { error: "E-postadressen ser inte rätt ut." };
+  if (data.meddelande.length < 2) return { error: "Skriv ett kort meddelande." };
+  if (data.arende && !ARENDEN.includes(data.arende)) data.arende = "";
+  return { data };
+}
+
 function isSpam(body) {
   // Dolt fält som bara robotar fyller i
   if (typeof body.foretag === "string" && body.foretag.trim() !== "") return true;
@@ -55,17 +80,40 @@ function isSpam(body) {
   return false;
 }
 
-function buildEmail(d) {
-  const rows = [
-    ["Namn", d.namn],
-    ["Telefon", d.telefon],
-    ["E-post", d.epost || "–"],
-    ["Var ska golvet läggas", d.ort || "–"],
-    ["Ungefärlig yta", d.yta ? `${d.yta} m²` : "–"],
-    ["Typ av golv", d.golvtyp || "–"],
-  ];
+const FORMS = {
+  offert: {
+    validate: validateOffert,
+    describe: (d) => ({
+      rubrik: "Ny offertförfrågan från hemsidan",
+      subject: `Offertförfrågan: ${d.namn}${d.ort ? `, ${d.ort}` : ""}`,
+      rows: [
+        ["Namn", d.namn],
+        ["Telefon", d.telefon],
+        ["E-post", d.epost || "–"],
+        ["Var ska golvet läggas", d.ort || "–"],
+        ["Ungefärlig yta", d.yta ? `${d.yta} m²` : "–"],
+        ["Typ av golv", d.golvtyp || "–"],
+      ],
+    }),
+  },
+  kontakt: {
+    validate: validateKontakt,
+    describe: (d) => ({
+      rubrik: "Nytt meddelande från hemsidan",
+      subject: `${d.arende || "Meddelande"}: ${d.namn}`,
+      rows: [
+        ["Namn", d.namn],
+        ["Telefon", d.telefon || "–"],
+        ["E-post", d.epost || "–"],
+        ["Ärende", d.arende || "–"],
+      ],
+    }),
+  },
+};
+
+function buildEmail(d, { rubrik, subject, rows }) {
   const text =
-    "Ny offertförfrågan från hemsidan\n\n" +
+    `${rubrik}\n\n` +
     rows.map(([k, v]) => `${k}: ${v}`).join("\n") +
     `\n\nMeddelande:\n${d.meddelande || "–"}\n`;
 
@@ -78,7 +126,7 @@ function buildEmail(d) {
     .join("");
   const html =
     `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#2b2119">` +
-    `<h2 style="font-family:Georgia,serif;font-weight:normal;margin:0 0 16px">Ny offertförfrågan från hemsidan</h2>` +
+    `<h2 style="font-family:Georgia,serif;font-weight:normal;margin:0 0 16px">${escapeHtml(rubrik)}</h2>` +
     `<table style="border-collapse:collapse">${htmlRows}</table>` +
     `<p style="margin:20px 0 6px;color:#5a4d40">Meddelande:</p>` +
     `<p style="margin:0;white-space:pre-wrap">${escapeHtml(d.meddelande || "–")}</p>` +
@@ -87,7 +135,6 @@ function buildEmail(d) {
       : "") +
     `</div>`;
 
-  const subject = `Offertförfrågan: ${d.namn}${d.ort ? `, ${d.ort}` : ""}`;
   return { subject, text, html };
 }
 
@@ -97,14 +144,14 @@ function wantsJson(req) {
   return accept.includes("application/json") || type.includes("application/json");
 }
 
-function respond(req, res, status, payload) {
+function respond(req, res, typ, status, payload) {
   if (wantsJson(req)) {
     res.status(status).json(payload);
     return;
   }
-  // Utan JavaScript: skicka tillbaka besökaren till formuläret med ett besked
-  const q = payload.ok ? "skickat=1" : "fel=1";
-  res.writeHead(303, { Location: `/?${q}#offert` });
+  // Utan JavaScript: skicka tillbaka besökaren till rätt formulär med ett besked
+  const q = payload.ok ? `skickat=${typ}` : `fel=${typ}`;
+  res.writeHead(303, { Location: `/?${q}#${typ}` });
   res.end();
 }
 
@@ -116,26 +163,28 @@ module.exports = async function handler(req, res) {
   }
 
   const body = req.body && typeof req.body === "object" ? req.body : {};
+  const typ = body.typ === "kontakt" ? "kontakt" : "offert";
+  const form = FORMS[typ];
 
   if (isSpam(body)) {
-    respond(req, res, 200, { ok: true });
+    respond(req, res, typ, 200, { ok: true });
     return;
   }
 
-  const { data, error } = validate(body);
+  const { data, error } = form.validate(body);
   if (error) {
-    respond(req, res, 400, { ok: false, error });
+    respond(req, res, typ, 400, { ok: false, error });
     return;
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("RESEND_API_KEY saknas");
-    respond(req, res, 500, { ok: false, error: "Formuläret fungerar inte just nu. Ring oss gärna i stället." });
+    respond(req, res, typ, 500, { ok: false, error: "Formuläret fungerar inte just nu. Ring oss gärna i stället." });
     return;
   }
 
-  const { subject, text, html } = buildEmail(data);
+  const { subject, text, html } = buildEmail(data, form.describe(data));
   const payload = { from: FROM, to: [TO], subject, text, html };
   if (data.epost) payload.reply_to = data.epost;
 
@@ -147,16 +196,17 @@ module.exports = async function handler(req, res) {
     });
     if (!r.ok) {
       console.error("Resend svarade", r.status, await r.text());
-      respond(req, res, 502, { ok: false, error: "Det gick inte att skicka just nu. Ring oss gärna i stället." });
+      respond(req, res, typ, 502, { ok: false, error: "Det gick inte att skicka just nu. Ring oss gärna i stället." });
       return;
     }
   } catch (e) {
     console.error("Kunde inte nå Resend", e);
-    respond(req, res, 502, { ok: false, error: "Det gick inte att skicka just nu. Ring oss gärna i stället." });
+    respond(req, res, typ, 502, { ok: false, error: "Det gick inte att skicka just nu. Ring oss gärna i stället." });
     return;
   }
 
-  respond(req, res, 200, { ok: true });
+  respond(req, res, typ, 200, { ok: true });
 };
 
 module.exports.GOLVTYPER = GOLVTYPER;
+module.exports.ARENDEN = ARENDEN;

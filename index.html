@@ -475,20 +475,19 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0);pointer-events:auto}
 .info-row a:hover{color:var(--accent)}
 .info-row .muted{color:var(--fg-muted);font-size:.92rem}
 
-.hours{background:var(--bg-alt);border:1px solid var(--hairline);border-radius:var(--radius);padding:clamp(28px,3vw,44px);align-self:start;box-shadow:var(--shadow-sm)}
-.hours h3{font-size:1.5rem;margin-bottom:.3em}
-.hours__note{font-size:.9rem;color:var(--fg-muted);margin-bottom:1.6rem}
-.hours__table{width:100%;border-collapse:collapse;font-size:.98rem}
+.hours__table{width:100%;max-width:380px;border-collapse:collapse;font-size:.98rem;margin-bottom:.6rem}
 .hours__table tr{border-bottom:1px solid var(--hairline)}
 .hours__table tr:last-child{border-bottom:0}
-.hours__table td{padding:.85em 0}
+.hours__table td{padding:.5em 0}
 .hours__table td:first-child{color:var(--fg);font-weight:400}
 .hours__table td:last-child{text-align:right;color:var(--fg-muted);font-variant-numeric:tabular-nums}
 .hours__table tr.today td{color:var(--accent);font-weight:500}
 .hours__table tr.today td:last-child{color:var(--accent)}
-.hours__badge{display:inline-flex;align-items:center;gap:.5em;margin-top:1.6rem;font-size:.8rem;color:var(--accent);letter-spacing:.06em}
-.hours__badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-.hours .btn{margin-top:1.6rem;width:100%;justify-content:center}
+
+.contact__form{align-self:start}
+.contact__form .field input,.contact__form .field select,.contact__form .field textarea{background-color:var(--bg)}
+.mail-form__head h3{margin-bottom:.35em}
+.mail-form__head p{color:var(--fg-muted);font-size:.95rem}
 
 /* ============================================================
    OFFERTFÖRFRÅGAN
@@ -502,7 +501,9 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0);pointer-events:auto}
 .offer__call{margin-top:2rem;color:var(--fg-muted)}
 .offer__call a{color:var(--fg);border-bottom:1px solid var(--accent);padding-bottom:1px}
 .offer__call a:hover{color:var(--accent)}
-.offer__form{background:var(--bg);border:1px solid var(--hairline);border-radius:var(--radius);padding:clamp(24px,3.2vw,44px);box-shadow:var(--shadow-sm);display:grid;gap:1.2rem}
+/* Gemensamt för offert- och kontaktformuläret */
+.mail-form{background:var(--bg-alt);border:1px solid var(--hairline);border-radius:var(--radius);padding:clamp(24px,3.2vw,44px);box-shadow:var(--shadow-sm);display:grid;gap:1.2rem}
+.offer .mail-form{background:var(--bg)}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .field{display:grid;gap:.45rem;min-width:0}
 .field label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-muted);font-weight:500}
@@ -516,27 +517,27 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0);pointer-events:auto}
 .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--fg-muted) 50%),linear-gradient(135deg,var(--fg-muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2.6em}
 .field input::placeholder,.field textarea::placeholder{color:var(--fg-muted);opacity:.65}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
-.field input[aria-invalid="true"]{border-color:#b4532a}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#b4532a}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.offer__submit{justify-self:start;margin-top:.4rem}
-.offer__submit[disabled]{opacity:.6;pointer-events:none}
-.offer__status{font-size:.98rem;margin:0}
-.offer__status:empty{display:none}
-.offer__status.is-ok{color:#3f7a4a}
-.offer__status.is-error{color:#b4532a}
-.offer__privacy{font-size:.82rem;color:var(--fg-muted);margin:0}
-.offer__form.is-sent .field,.offer__form.is-sent .field-row,.offer__form.is-sent .offer__submit,.offer__form.is-sent .offer__privacy{display:none}
-.offer__form.is-sent .offer__status{font-family:var(--serif);font-size:1.6rem;line-height:1.3}
+.mail-form__submit{justify-self:start;margin-top:.4rem}
+.mail-form__submit[disabled]{opacity:.6;pointer-events:none}
+.mail-form__status{font-size:.98rem;margin:0}
+.mail-form__status:empty{display:none}
+.mail-form__status.is-ok{color:#3f7a4a}
+.mail-form__status.is-error{color:#b4532a}
+.mail-form__privacy{font-size:.82rem;color:var(--fg-muted);margin:0}
+.mail-form.is-sent > :not(.mail-form__status){display:none}
+.mail-form.is-sent .mail-form__status{font-family:var(--serif);font-size:1.6rem;line-height:1.3}
 @media (prefers-color-scheme: dark){
-  .offer__status.is-ok{color:#8fc59a}
-  .offer__status.is-error{color:#e39a78}
+  .mail-form__status.is-ok{color:#8fc59a}
+  .mail-form__status.is-error{color:#e39a78}
 }
 @media (max-width:1024px){
   .offer__grid{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .field-row{grid-template-columns:1fr}
-  .offer__submit{justify-self:stretch;justify-content:center}
+  .mail-form__submit{justify-self:stretch;justify-content:center}
 }
 
 /* ============================================================
@@ -695,14 +696,14 @@ section[id]{scroll-margin-top:84px}
       <li><a href="#kollektion">Kollektion</a></li>
       <li><a href="#galleri">Galleri</a></li>
       <li><a href="#process">Så går det till</a></li>
-      <li><a href="#kontakt">Showroom</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
     </ul>
     <div class="nav__cta">
       <a href="tel:+46790591130" class="nav__phone" aria-label="Ring oss">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         0790-59 11 30
       </a>
-      <a href="#kontakt" class="btn btn--brass">Boka visning<span class="arrow">→</span></a>
+      <a href="#kontakt" class="btn btn--brass" data-arende="Boka visning i showroom">Boka visning<span class="arrow">→</span></a>
     </div>
     <button class="burger" id="burger" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
@@ -716,7 +717,7 @@ section[id]{scroll-margin-top:84px}
     <a href="#kollektion">Kollektion</a>
     <a href="#galleri">Galleri</a>
     <a href="#process">Så går det till</a>
-    <a href="#kontakt">Showroom</a>
+    <a href="#kontakt">Kontakt</a>
   </nav>
   <div class="mobile-menu__meta">
     <a href="tel:+46790591130" style="font-family:var(--sans);font-size:1rem">0790-59 11 30</a>
@@ -737,7 +738,7 @@ section[id]{scroll-margin-top:84px}
       <h1>Äkta fiskbensparkett ger känslan av <em>lyx</em> i ditt hem</h1>
       <p class="hero__sub">Massiva trägolv i ek, ask och valnöt — lagda med hantverk som håller i generationer. Besök vårt showroom i Solna eller boka ett kostnadsfritt hembesök.</p>
       <div class="hero__actions">
-        <a href="#kontakt" class="btn btn--brass">Boka visning<span class="arrow">→</span></a>
+        <a href="#kontakt" class="btn btn--brass" data-arende="Boka visning i showroom">Boka visning<span class="arrow">→</span></a>
         <a href="#kollektion" class="btn btn--ghost" style="--fg:#f3ece0;border-color:rgba(243,236,224,.35)">Se kollektionen</a>
       </div>
     </div>
@@ -932,7 +933,7 @@ section[id]{scroll-margin-top:84px}
     </div>
 
     <div class="showcase__cta reveal">
-      <a href="#kontakt" class="btn btn--light">Boka tid för visning<span class="arrow">→</span></a>
+      <a href="#kontakt" class="btn btn--light" data-arende="Boka visning i showroom">Boka tid för visning<span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -1014,7 +1015,7 @@ section[id]{scroll-margin-top:84px}
       <p class="offer__call">Hellre prata direkt? Ring <a href="tel:+46790591130">0790-59 11 30</a></p>
     </div>
 
-    <form class="offer__form reveal" data-d="1" id="offerForm" action="/api/offert" method="post" novalidate>
+    <form class="mail-form reveal" data-d="1" id="offerForm" action="/api/offert" method="post" novalidate>
       <div class="field">
         <label for="f-namn">Namn <span aria-hidden="true">*</span></label>
         <input id="f-namn" name="namn" type="text" autocomplete="name" required maxlength="100" />
@@ -1058,11 +1059,12 @@ section[id]{scroll-margin-top:84px}
         <label for="f-foretag">Lämna tomt</label>
         <input id="f-foretag" name="foretag" type="text" tabindex="-1" autocomplete="off" />
       </div>
-      <input type="hidden" name="t" id="f-t" value="" />
+      <input type="hidden" name="t" value="" />
+      <input type="hidden" name="typ" value="offert" />
 
-      <button type="submit" class="btn btn--brass offer__submit">Skicka förfrågan<span class="arrow">→</span></button>
-      <p class="offer__status" id="offerStatus" role="status" aria-live="polite"></p>
-      <p class="offer__privacy">* obligatoriskt. Vi använder dina uppgifter bara för att svara på din förfrågan.</p>
+      <button type="submit" class="btn btn--brass mail-form__submit">Skicka förfrågan<span class="arrow">→</span></button>
+      <p class="mail-form__status" role="status" aria-live="polite"></p>
+      <p class="mail-form__privacy">* obligatoriskt. Vi använder dina uppgifter bara för att svara på din förfrågan.</p>
     </form>
   </div>
 </section>
@@ -1071,7 +1073,7 @@ section[id]{scroll-margin-top:84px}
 <section class="section contact" id="kontakt">
   <div class="wrap contact__grid">
     <div class="contact__info reveal">
-      <span class="eyebrow">Besök oss</span>
+      <span class="eyebrow">Kontakt</span>
       <h2 class="display">Butik &amp; Showroom i Solna</h2>
       <p class="lead">Välkommen in och känn på golven på riktigt. Vi bjuder på personlig rådgivning — boka gärna tid så tar vi god tid på oss.</p>
       <div class="info-list">
@@ -1081,6 +1083,24 @@ section[id]{scroll-margin-top:84px}
             <h4>Showroom</h4>
             <p>Råsundavägen 57, Solna</p>
             <p class="muted">2 minuter från E4:ans avfart · fri parkering</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <svg class="info-row__icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div>
+            <h4>Öppettider</h4>
+            <table class="hours__table" id="hoursTable">
+              <tbody>
+                <tr data-day="1"><td>Måndag</td><td>Boka tid</td></tr>
+                <tr data-day="2"><td>Tisdag</td><td>12:00–17:00</td></tr>
+                <tr data-day="3"><td>Onsdag</td><td>Boka tid</td></tr>
+                <tr data-day="4"><td>Torsdag</td><td>12:00–17:00</td></tr>
+                <tr data-day="5"><td>Fredag</td><td>Boka tid</td></tr>
+                <tr data-day="6"><td>Lördag</td><td>11:00–14:30</td></tr>
+                <tr data-day="0"><td>Söndag</td><td>Stängt</td></tr>
+              </tbody>
+            </table>
+            <p class="muted">Tisdag &amp; torsdag är vi alltid på plats. Övriga dagar tar vi gärna emot dig efter tidsbokning.</p>
           </div>
         </div>
         <div class="info-row">
@@ -1102,22 +1122,51 @@ section[id]{scroll-margin-top:84px}
       </div>
     </div>
 
-    <div class="hours reveal" data-d="1">
-      <h3>Öppettider</h3>
-      <p class="hours__note">Tisdag &amp; torsdag är vi alltid på plats. Övriga dagar tar vi gärna emot dig efter tidsbokning.</p>
-      <table class="hours__table" id="hoursTable">
-        <tbody>
-          <tr data-day="1"><td>Måndag</td><td>Boka tid</td></tr>
-          <tr data-day="2"><td>Tisdag</td><td>12:00–17:00</td></tr>
-          <tr data-day="3"><td>Onsdag</td><td>Boka tid</td></tr>
-          <tr data-day="4"><td>Torsdag</td><td>12:00–17:00</td></tr>
-          <tr data-day="5"><td>Fredag</td><td>Boka tid</td></tr>
-          <tr data-day="6"><td>Lördag</td><td>11:00–14:30</td></tr>
-          <tr data-day="0"><td>Söndag</td><td>Stängt</td></tr>
-        </tbody>
-      </table>
-      <a href="tel:+46790591130" class="btn btn--brass">Ring &amp; boka tid<span class="arrow">→</span></a>
-    </div>
+    <form class="mail-form contact__form reveal" data-d="1" id="contactForm" action="/api/offert" method="post" novalidate>
+      <div class="mail-form__head">
+        <h3 class="display">Skicka ett meddelande</h3>
+        <p>Boka en visning, ställ en fråga eller be oss ringa upp.</p>
+      </div>
+      <div class="field">
+        <label for="k-namn">Namn <span aria-hidden="true">*</span></label>
+        <input id="k-namn" name="namn" type="text" autocomplete="name" required maxlength="100" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="k-telefon">Telefon</label>
+          <input id="k-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" />
+        </div>
+        <div class="field">
+          <label for="k-epost">E-post</label>
+          <input id="k-epost" name="epost" type="email" autocomplete="email" maxlength="150" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="k-arende">Vad gäller det?</label>
+        <select id="k-arende" name="arende">
+          <option value="">Välj…</option>
+          <option>Boka visning i showroom</option>
+          <option>Boka hembesök</option>
+          <option>Fråga om golv eller läggning</option>
+          <option>Annat</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="k-meddelande">Meddelande <span aria-hidden="true">*</span></label>
+        <textarea id="k-meddelande" name="meddelande" rows="4" required maxlength="3000" placeholder="T.ex. vilken dag som passar dig, eller vad du undrar över"></textarea>
+      </div>
+      <!-- Fälla för spamrobotar, syns inte för besökare -->
+      <div class="hp" aria-hidden="true">
+        <label for="k-foretag">Lämna tomt</label>
+        <input id="k-foretag" name="foretag" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="t" value="" />
+      <input type="hidden" name="typ" value="kontakt" />
+
+      <button type="submit" class="btn btn--brass mail-form__submit">Skicka meddelande<span class="arrow">→</span></button>
+      <p class="mail-form__status" role="status" aria-live="polite"></p>
+      <p class="mail-form__privacy">* obligatoriskt. Fyll i telefon eller e-post så att vi kan svara. Vi använder dina uppgifter bara för att svara dig.</p>
+    </form>
   </div>
 </section>
 
@@ -1144,7 +1193,7 @@ section[id]{scroll-margin-top:84px}
           <li><a href="#galleri">Galleri</a></li>
           <li><a href="#process">Så går det till</a></li>
           <li><a href="#offert">Offertförfrågan</a></li>
-          <li><a href="#kontakt">Boka visning</a></li>
+          <li><a href="#kontakt" data-arende="Boka visning i showroom">Boka visning</a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -1223,34 +1272,42 @@ section[id]{scroll-margin-top:84px}
     row.insertAdjacentHTML("beforeend","");
   }
 
-  /* --- Offertformulär --- */
-  var form = doc.getElementById("offerForm");
-  if(form){
-    var status = doc.getElementById("offerStatus");
-    var submit = form.querySelector(".offer__submit");
-    var tField = doc.getElementById("f-t");
-    if(tField) tField.value = String(Date.now());
+  /* --- Offert- och kontaktformulär --- */
+  var params = new URLSearchParams(window.location.search);
+  var TEL_RE = /^[0-9+()\-\s]{6,30}$/, EPOST_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var TACK = {
+    offert: "Tack! Vi har fått din förfrågan och hör av oss så snart vi kan, oftast inom en arbetsdag.",
+    kontakt: "Tack för ditt meddelande! Vi hör av oss så snart vi kan, oftast inom en arbetsdag."
+  };
+
+  doc.querySelectorAll("form.mail-form").forEach(function(form){
+    var el = form.elements;
+    var typ = el.typ.value;
+    var status = form.querySelector(".mail-form__status");
+    var submit = form.querySelector(".mail-form__submit");
+    el.t.value = String(Date.now());
 
     var setStatus = function(msg, kind){
       status.textContent = msg;
-      status.className = "offer__status" + (kind ? " is-" + kind : "");
+      status.className = "mail-form__status" + (kind ? " is-" + kind : "");
     };
-    var SENT = "Tack! Vi har fått din förfrågan och hör av oss så snart vi kan, oftast inom en arbetsdag.";
 
     /* Besked efter skick utan JavaScript (servern skickar tillbaka hit) */
-    var params = new URLSearchParams(window.location.search);
-    if(params.get("skickat") === "1"){ form.classList.add("is-sent"); setStatus(SENT, "ok"); }
-    else if(params.get("fel") === "1"){ setStatus("Något gick fel. Kontrollera uppgifterna eller ring oss på 0790-59 11 30.", "error"); }
+    if(params.get("skickat") === typ){ form.classList.add("is-sent"); setStatus(TACK[typ], "ok"); }
+    else if(params.get("fel") === typ){ setStatus("Något gick fel. Kontrollera uppgifterna eller ring oss på 0790-59 11 30.", "error"); }
 
     form.addEventListener("submit", function(e){
       e.preventDefault();
-      var namn = form.elements.namn, tel = form.elements.telefon, epost = form.elements.epost;
-      [namn, tel, epost].forEach(function(el){ el.removeAttribute("aria-invalid"); });
+      [el.namn, el.telefon, el.epost, el.meddelande].forEach(function(f){ f.removeAttribute("aria-invalid"); });
+      var namn = el.namn.value.trim(), tel = el.telefon.value.trim(), epost = el.epost.value.trim();
+      var kontakt = typ === "kontakt";
 
       var fel = null, felFalt = null;
-      if(namn.value.trim().length < 2){ fel = "Fyll i ditt namn."; felFalt = namn; }
-      else if(!/^[0-9+()\-\s]{6,30}$/.test(tel.value.trim())){ fel = "Fyll i ett telefonnummer vi kan nå dig på."; felFalt = tel; }
-      else if(epost.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost.value.trim())){ fel = "E-postadressen ser inte rätt ut."; felFalt = epost; }
+      if(namn.length < 2){ fel = "Fyll i ditt namn."; felFalt = el.namn; }
+      else if(kontakt && !tel && !epost){ fel = "Fyll i telefon eller e-post så att vi kan svara dig."; felFalt = el.telefon; }
+      else if((!kontakt || tel) && !TEL_RE.test(tel)){ fel = kontakt ? "Telefonnumret ser inte rätt ut." : "Fyll i ett telefonnummer vi kan nå dig på."; felFalt = el.telefon; }
+      else if(epost && !EPOST_RE.test(epost)){ fel = "E-postadressen ser inte rätt ut."; felFalt = el.epost; }
+      else if(kontakt && el.meddelande.value.trim().length < 2){ fel = "Skriv ett kort meddelande."; felFalt = el.meddelande; }
       if(fel){
         felFalt.setAttribute("aria-invalid","true");
         felFalt.focus();
@@ -1272,7 +1329,7 @@ section[id]{scroll-margin-top:84px}
       .then(function(res){
         if(res && res.ok){
           form.classList.add("is-sent");
-          setStatus(SENT, "ok");
+          setStatus(TACK[typ], "ok");
         } else {
           setStatus((res && res.error) || "Det gick inte att skicka just nu. Ring oss gärna på 0790-59 11 30.", "error");
           submit.disabled = false;
@@ -1283,7 +1340,13 @@ section[id]{scroll-margin-top:84px}
         submit.disabled = false;
       });
     });
-  }
+  });
+
+  /* "Boka visning"-knappar förväljer ärendet i kontaktformuläret */
+  var arende = doc.getElementById("k-arende");
+  doc.querySelectorAll("a[data-arende]").forEach(function(a){
+    a.addEventListener("click", function(){ if(arende) arende.value = a.getAttribute("data-arende"); });
+  });
 
   /* --- Årtal i footer --- */
   doc.getElementById("year").textContent = new Date().getFullYear();
