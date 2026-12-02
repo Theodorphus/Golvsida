@@ -658,6 +658,24 @@ section[id]{scroll-margin-top:84px}
   .gallery__item{grid-column:1;grid-row:auto;aspect-ratio:4/5}
   .gallery__item--main{aspect-ratio:4/3}
 }
+/* Dator och liggande surfplatta: hero-fotot är stående, så det visas i en ram bredvid
+   texten i stället för att sträckas ut (och förstoras) över hela den liggande skärmen */
+@media (min-width:1025px), (min-width:900px) and (min-aspect-ratio:5/4){
+  .hero{
+    align-items:center;
+    padding-block:calc(84px + clamp(24px,4vh,56px)) clamp(40px,6vh,72px);
+    background:radial-gradient(90% 80% at 80% 20%,#3a2a1d 0%,var(--espresso) 65%);
+  }
+  .hero::after,.hero__scroll{display:none}
+  .hero__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:center}
+  .hero h1{font-size:clamp(3rem,4.6vw,4.6rem)}
+  .hero__media{
+    position:relative;inset:auto;z-index:auto;
+    aspect-ratio:4/5;max-height:calc(100svh - 200px);
+    border-radius:var(--radius);box-shadow:var(--shadow-lg);
+  }
+  .hero__media img{transform:none}
+}
 </style>
 </head>
 <body>
@@ -729,9 +747,6 @@ section[id]{scroll-margin-top:84px}
 
 <!-- ==================== HERO ==================== -->
 <section class="hero">
-  <div class="hero__media">
-    <img src="bilder/Kundens%20bilder/IMG_0332%20(1).jpg" alt="Ljust trägolv i geometriskt mönster mellan rum med glasdörrar" width="1170" height="1538" fetchpriority="high" />
-  </div>
   <div class="hero__inner">
     <div class="reveal in">
       <span class="eyebrow hero__eyebrow">Fiskbensspecialisten sedan 1990</span>
@@ -741,6 +756,9 @@ section[id]{scroll-margin-top:84px}
         <a href="#kontakt" class="btn btn--brass" data-arende="Boka visning i showroom">Boka visning<span class="arrow">→</span></a>
         <a href="#kollektion" class="btn btn--ghost" style="--fg:#f3ece0;border-color:rgba(243,236,224,.35)">Se kollektionen</a>
       </div>
+    </div>
+    <div class="hero__media">
+      <img src="bilder/Kundens%20bilder/IMG_0332%20(1).jpg" alt="Ljust trägolv i geometriskt mönster mellan rum med glasdörrar" width="1170" height="1538" fetchpriority="high" />
     </div>
   </div>
   <a href="#trust" class="hero__scroll" aria-hidden="true" tabindex="-1"><span class="bar"></span>Skrolla</a>
